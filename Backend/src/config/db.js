@@ -1,0 +1,15 @@
+const mongoose = require("mongoose");
+
+
+function connectTOdb(){
+   mongoose.connect(process.env.MONGO_URI)
+   .then(()=>{
+      console.log("server is connected to DB");
+   })
+   .catch((error)=>{
+      console.log("Error connecting to DB");
+      process.exit(1);
+   })
+}
+
+module.exports= connectTOdb
